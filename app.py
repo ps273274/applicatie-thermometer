@@ -72,6 +72,11 @@ def monitoring():
 def logs():
     return render_template('logs.html')
 
+@app.route('/Handleiding')
+@login_required
+def handleiding():
+    return render_template('Handleiding.html')
+
 # 2. De LIVE API (Hier haalt Javascript de data vandaan)
 @app.route('/api/logs')
 @login_required
