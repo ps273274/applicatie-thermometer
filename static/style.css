@@ -123,3 +123,22 @@ th {
     align-items: center;
     justify-content: center;
 }
+
+#handleiding {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+#handleiding img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1rem 0;
+    border-radius: 8px;
+}
+
+#handleiding table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+}

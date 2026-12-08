@@ -1,4 +1,24 @@
 {%extends 'base.html'%}
 {%block content%}
+<h1>De handleiding van Uptime Kuma</h1>
+<div id="link"><a href="http://localhost:3002/dashboard">Link naar Uptime Kuma</a></div>
+<div id="handleiding">Laden...</div>
+
+<script src="/static/js/mammoth.browser.min.js"></script>
+<script>
+    fetch("/static/docs/Handleiding_Uptime_Kuma.docx")
+        .then(r => {
+        if (!r.ok) throw new Error ('Kan de handleiding niet laden') (" + r.status + ");
+        return r.arrayBuffer();
+        })
+        .then(buffer => mammoth.convertToHtml({arrayBuffer: buffer }))
+        .then(result => {
+            document.getElementById('handleiding').innerHTML = result.value;
+        })
+        .catch(err => {
+            document.getElementById("handleiding").textContent =
+            "Kon de handleiding niet laden: " + err.message;
+        });
+</script>
 
 {%endblock%}
