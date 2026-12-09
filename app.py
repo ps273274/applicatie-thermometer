@@ -104,12 +104,19 @@ def webhook():
             return jsonify({"status": "error", "msg": "No JSON"}), 400
         
         debug_log("Stap 1 OK: JSON data ontvangen.")
+        debug_log(f"ONTVANGEN JSON: {data}")
 
         # Stap 2: Data uitpakken
-        monitor_name = data.get('monitor', {}).get('name', 'Onbekend')
-        status = data.get('msg', 'Status update')
+        monitor = data.get('monitor')
+
+        if isinstance(monitor, dict):
+            monitor_name = monitor.get('name') or 'Uptime Kuma Monitor'
+        else:
+            monitor_name = 'Uptime Kuma Monitor'
+
+        status = data.get('msg') or 'Status update'
         tijdstip = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        
+
         log_bericht = f"{monitor_name}: {status}"
         debug_log(f"Stap 2 OK: Bericht gemaakt -> '{log_bericht}'")
 
